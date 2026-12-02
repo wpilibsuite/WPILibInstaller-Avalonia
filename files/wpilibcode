@@ -2,6 +2,14 @@
 SCRIPT_PATH="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 SANDBOX_PATH="$(realpath "$(find "$SCRIPT_PATH/../vscode" -type f -name chrome-sandbox)")"
 CODE_PATH="$(realpath "$(find "$SCRIPT_PATH/../vscode" -type f -name code | grep bin)")"
+DATA_PATH="$(dirname "$(dirname "$CODE_PATH")")/data"
+
+# In portable mode VS Code puts its IPC socket at $DATA_PATH/user-data/x.xx-main.sock,
+# which must fit in 108 bytes. Point it at a short symlink when the real path is too long.
+if [ -n "$XDG_RUNTIME_DIR" ] && [ -d "$DATA_PATH" ] && [ $(($(printf '%s' "$DATA_PATH" | wc -c) + 25)) -gt 108 ]; then
+	export VSCODE_PORTABLE="$XDG_RUNTIME_DIR/wpilibcode-$(printf '%s' "$DATA_PATH" | sha256sum | cut -c1-8)"
+	ln -sfn "$DATA_PATH" "$VSCODE_PORTABLE"
+fi
 
 if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)" -eq "0" ] || [ "$(stat -c "%U" "$SANDBOX_PATH")" == "root" ] || [ -f "/etc/apparmor.wpilibcode" ]; then
 	"$CODE_PATH" "$@"
