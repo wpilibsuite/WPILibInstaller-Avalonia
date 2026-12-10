@@ -30,7 +30,7 @@ ext.elasticGitTag = 'v2027.0.0-alpha10'
 
 // ni/wpilib-labview releases track WPILib: use the newest tag for gradleRioVersion, v<version> or
 // v<version>.<n> (a later release built against the same WPILib).
-ext.labviewGitTag = 'v2027.0.0-alpha-8.2'
+ext.labviewGitTag = 'v2027.0.0-alpha-8.3'
 
 ext.wpilibYear = '2027'
 
