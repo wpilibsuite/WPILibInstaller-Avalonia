@@ -7,6 +7,8 @@ plugins {
     id "org.wpilib.GradleRIO"
 }
 
+apply from: '../scripts/versions.gradle'
+
 deploy {
     targets {
         systemcore(getTargetTypeClass('SystemCore')) {
@@ -67,11 +69,16 @@ dependencies {
     // simulation wpi.deps.sim.ws_client(wpi.platforms.desktop, false)
     // simulation wpi.deps.sim.ws_client(wpi.platforms.desktop, true)
 
-    // commands
+    // Vendordeps
     implementation "org.wpilib.commandsv2:commandsv2-java:${wpi.versions.wpilibVersion.get()}"
     implementation "org.wpilib:commandsv3-java:${wpi.versions.wpilibVersion.get()}"
     implementation "org.wpilib.xrpVendordep:xrpVendordep-java:${wpi.versions.wpilibVersion.get()}"
     implementation "org.wpilib.romiVendordep:romiVendordep-java:${wpi.versions.wpilibVersion.get()}"
+    implementation "org.wpilib.apriltag:apriltag-java:${wpi.versions.wpilibVersion.get()}"
+    implementation "org.wpilib.cameraserver:cameraserver-java:${wpi.versions.wpilibVersion.get()}"
+    implementation "org.wpilib.cscore:cscore-java:${wpi.versions.wpilibVersion.get()}"
+    implementation "org.wpilib.thirdparty.opencv:opencv-java:${project.ext.opencvVersion}"
+
     if (project.ext.buildClassifier == 'Windows') {
         implementation "org.wpilib.msvc:runtime:${wpi.versions.wpilibVersion.get()}:x64@zip"
     } else if (project.ext.buildClassifier == 'WindowsArm64') {
@@ -101,6 +108,7 @@ wpi.java.configureApplication(application)
 
 def wpilibFoundVersion = wpi.versions.wpilibVersion.get()
 
+// Vendordeps
 nativeUtils {
     nativeDependencyContainer {
         wpilibcommandsv2(getNativeDependencyTypeClass('WPISharedMavenDependency')) {
@@ -143,6 +151,62 @@ nativeUtils {
     }
 }
 
+nativeUtils {
+    nativeDependencyContainer {
+        apriltagvendordep(getNativeDependencyTypeClass('WPISharedMavenDependency')) {
+            groupId = "org.wpilib.apriltag"
+            artifactId = "apriltag-cpp"
+            headerClassifier = "headers"
+            sourceClassifier = "sources"
+            ext = "zip"
+            version = wpilibFoundVersion
+            targetPlatforms.addAll(nativeUtils.wpi.platforms.allPlatforms)
+        }
+    }
+}
+
+nativeUtils {
+    nativeDependencyContainer {
+        cameraservervendordep(getNativeDependencyTypeClass('WPISharedMavenDependency')) {
+            groupId = "org.wpilib.cameraserver"
+            artifactId = "cameraserver-cpp"
+            headerClassifier = "headers"
+            sourceClassifier = "sources"
+            ext = "zip"
+            version = wpilibFoundVersion
+            targetPlatforms.addAll(nativeUtils.wpi.platforms.allPlatforms)
+        }
+    }
+}
+
+nativeUtils {
+    nativeDependencyContainer {
+        cscorevendordep(getNativeDependencyTypeClass('WPISharedMavenDependency')) {
+            groupId = "org.wpilib.cscore"
+            artifactId = "cscore-cpp"
+            headerClassifier = "headers"
+            sourceClassifier = "sources"
+            ext = "zip"
+            version = wpilibFoundVersion
+            targetPlatforms.addAll(nativeUtils.wpi.platforms.allPlatforms)
+        }
+    }
+}
+
+nativeUtils {
+    nativeDependencyContainer {
+        opencvvendordep(getNativeDependencyTypeClass('WPISharedMavenDependency')) {
+            groupId = "org.wpilib.thirdparty.opencv"
+            artifactId = "opencv-cpp"
+            headerClassifier = "headers"
+            sourceClassifier = "sources"
+            ext = "zip"
+            version = project.ext.opencvVersion
+            targetPlatforms.addAll(nativeUtils.wpi.platforms.allPlatforms)
+        }
+    }
+}
+
 model {
     components {
         wpilibUserProgram(NativeExecutableSpec) {
@@ -159,6 +223,10 @@ model {
             wpi.cpp.deps.useLibrary(it, 'wpilibcommandsv2')
             wpi.cpp.deps.useLibrary(it, 'xrpvendordep')
             wpi.cpp.deps.useLibrary(it, 'romivendordep')
+            wpi.cpp.deps.useLibrary(it, 'apriltagvendordep')
+            wpi.cpp.deps.useLibrary(it, 'cameraservervendordep')
+            wpi.cpp.deps.useLibrary(it, 'cscorevendordep')
+            wpi.cpp.deps.useLibrary(it, 'opencvvendordep')
         }
     }
 }
