@@ -231,6 +231,7 @@ apply from: 'scripts/maven.gradle'
 
 apply from: 'scripts/advantagescope.gradle'
 apply from: 'scripts/elastic.gradle'
+apply from: 'scripts/labview.gradle'
 
 // Tools must happen after maven
 apply from: 'scripts/tools.gradle'
@@ -261,7 +262,6 @@ def upgradeConfigFileTask = tasks.register('generateUpgradeConfigFile', Task) { 
         def config = [:]
 
         config['WpilibYear'] = wpilibYear
-        config['wpilibYearFolder'] = wpilibYearFolder
 
         config['InstallerType'] = classifier
 
@@ -348,7 +348,7 @@ def dotnetShortcutCreatorTask = tasks.register('createShortcutCreator', Exec) {
 }
 
 def generateFullResourcesTask = tasks.register('generateFullResources', project.ext.archiveType) {
-    archiveBaseName = 'WPILib_' + buildClassifier + '-' + pubVersion + '-artifacts'
+    archiveBaseName = 'WPILibInstaller_' + buildClassifier + '-' + pubVersion + '-artifacts'
 
     destinationDirectory = file("$buildDir/outputs")
 
@@ -375,6 +375,7 @@ def generateFullResourcesTask = tasks.register('generateFullResources', project.
 
     advantageScopeZipSetup(it)
     elasticZipSetup(it)
+    labviewZipSetup(it)
 
     if (OperatingSystem.current().isWindows()) {
         dependsOn dotnetShortcutCreatorTask
@@ -483,6 +484,7 @@ def generateConfigFiles = tasks.register('generateCommonResources', Zip) {
 
     advantageScopeConfigFileSetup(zip)
     elasticConfigFileSetup(zip)
+    labviewConfigFileSetup(zip)
 
     vscodeConfigZipSetup(zip)
 }
@@ -513,7 +515,7 @@ def signResourcesTask = tasks.register('signResources', Exec) {
     dependsOn copyInstallerFiles
     workingDir = "$buildDir/outputs"
 
-    def file = 'WPILib_' + buildClassifier + '-' + pubVersion + '-artifacts' + '.tar.gz'
+    def file = 'WPILibInstaller_' + buildClassifier + '-' + pubVersion + '-artifacts' + '.tar.gz'
     commandLine 'sh', '-c', "shasum -a 256 $file | cut -d \" \" -f 1 > WPILibInstaller.app/Contents/MacOS/checksum.txt"
 }
 

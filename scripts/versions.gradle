@@ -1,10 +1,10 @@
-ext.vsCodeVersion = '1.145.2'
+ext.vsCodeVersion = '1.150.0'
 
-ext.vscodeLinuxHash = '3b01286639fa026fd860944b811d418f7b93bc5dc447d9e607b0cd1377cfbaa2'
-ext.vscodeMacHash = 'cf10fbb9e72f5fb192167f67430f655a4645b863799f2708c0b822eb4d813fef'
-ext.vscodeWindowsHash = '33cf166a751090fe7d244bf0e594e3c69c832d5ae2af1769140ad82a35ea1e0b'
-ext.vscodeWindowsArm64Hash = '38416c4db00c7f01dfbd786b1b80a1a060b014c11df02044c3871141f48147c0'
-ext.vscodeLinuxArm64Hash = '6260317ec6e39bdafc11c4402b003ac0379f2e55951b7bf897dc357894e126f4'
+ext.vscodeLinuxHash = 'eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105'
+ext.vscodeMacHash = 'cce9f841141c6870cd4056dbc815efcbae706e0dde2c5ec799e369194f43a834'
+ext.vscodeWindowsHash = '8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01'
+ext.vscodeWindowsArm64Hash = 'd11de31a9b64ccad4461fc8cd5bc5dc8e974c9e28351e7ab626a357d7faebabb'
+ext.vscodeLinuxArm64Hash = '5aba3c2d13be3700f0b69e33468d63b9be8eccd1e23b5b7d4dcb3162389b1858'
 
 ext.cppToolsVersion = '1.35.6'
 ext.javaExtVersion = '1.57.0'
@@ -19,12 +19,19 @@ ext.toolchainGitTag = 'v2027-1'
 
 ext.jdkVersion = '25.0.5.1+2'
 ext.jdkWinArmVersion = '25.0.5.1'
+ext.jdkMajorVersion = jdkVersion.tokenize('.')[0]
+if (jdkWinArmVersion.tokenize('.')[0] != jdkMajorVersion) {
+  throw new GradleException("JDK major versions do not match: $jdkVersion vs $jdkWinArmVersion")
+}
 
-ext.advantagescopeGitTag = 'v27.0.0-alpha-6'
+ext.advantagescopeGitTag = 'v27.0.0-beta-1'
 
 ext.elasticGitTag = 'v2027.0.0-alpha10'
 
-ext.wpilibYear = '2027_beta1'       // The displayed year for WPILib. Should be a shortened version of the gradleRIOversion.
-ext.wpilibYearFolder = '2027_beta1' // Folder name for WPILib installation. Used for the WPILib Year for vendordeps and import detection.
+// ni/wpilib-labview releases track WPILib: use the newest tag for gradleRioVersion, v<version> or
+// v<version>.<n> (a later release built against the same WPILib).
+ext.labviewGitTag = 'v2027.0.0-alpha-8.3'
+
+ext.wpilibYear = '2027'
 
 ext.gradleWrapperVersion = '9.4.1'

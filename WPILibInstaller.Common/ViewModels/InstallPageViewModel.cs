@@ -117,6 +117,13 @@ namespace WPILibInstaller.ViewModels
                         break;
                     }
 
+                    SetOverallProgress(60, "Installing LabVIEW Add-ons");
+                    await toolInstallationService.RunLabVIEWSetup(progress);
+                    if (token.IsCancellationRequested)
+                    {
+                        break;
+                    }
+
                     SetOverallProgress(75, "Creating Shortcuts");
                     await shortcutService.RunShortcutCreator(token);
                 }
@@ -158,6 +165,13 @@ namespace WPILibInstaller.ViewModels
 
                     SetOverallProgress(30, "Installing Tools");
                     await toolInstallationService.RunToolSetup(progress);
+                    if (token.IsCancellationRequested)
+                    {
+                        break;
+                    }
+
+                    SetOverallProgress(35, "Installing LabVIEW Add-ons");
+                    await toolInstallationService.RunLabVIEWSetup(progress);
                     if (token.IsCancellationRequested)
                     {
                         break;
@@ -262,7 +276,7 @@ namespace WPILibInstaller.ViewModels
                 CreateLegacyInstallSymlink(
                     userFolder,
                     configurationProvider.InstallDirectory,
-                    configurationProvider.UpgradeConfig.wpilibYearFolder);
+                    configurationProvider.UpgradeConfig.WpilibYear);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
             {
@@ -270,7 +284,7 @@ namespace WPILibInstaller.ViewModels
             }
         }
 
-        private static void CreateLegacyInstallSymlink(string userFolder, string installDirectory, string wpilibYearFolder)
+        private static void CreateLegacyInstallSymlink(string userFolder, string installDirectory, string wpilibYear)
         {
             var legacyPath = Path.Combine(userFolder, "wpilib");
             var legacyInfo = new DirectoryInfo(legacyPath);
@@ -285,7 +299,7 @@ namespace WPILibInstaller.ViewModels
 
             Directory.CreateDirectory(legacyPath);
 
-            var legacyFolderPath = Path.Combine(legacyPath, wpilibYearFolder);
+            var legacyFolderPath = Path.Combine(legacyPath, wpilibYear);
             CreateOrUpdateSymlink(legacyFolderPath, Path.GetFullPath(installDirectory));
         }
 
