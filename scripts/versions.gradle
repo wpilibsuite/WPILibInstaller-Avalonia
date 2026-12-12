@@ -15,7 +15,7 @@ ext.javaDependencyVersion = '0.27.7'
 ext.wpilibVersion = gradleRioVersion
 
 ext.gccVersion = '14.3.0'
-ext.toolchainGitTag = 'v2027-1'
+ext.toolchainGitTag = 'v2027-3'
 
 ext.jdkVersion = '25.0.5.1+2'
 ext.jdkWinArmVersion = '25.0.5.1'
