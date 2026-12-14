@@ -26,10 +26,15 @@ namespace WPILibInstaller.Models
         public string VsCodeWindowsArm64Hash { get; set; }
         public long VsCodeWindowsArm64Size { get; set; }
 
-        public string VsCodeMacUrl { get; set; }
-        public string VsCodeMacName { get; set; }
-        public string VsCodeMacHash { get; set; }
-        public long VsCodeMacSize { get; set; }
+        public string VsCodeMacIntelUrl { get; set; }
+        public string VsCodeMacIntelName { get; set; }
+        public string VsCodeMacIntelHash { get; set; }
+        public long VsCodeMacIntelSize { get; set; }
+
+        public string VsCodeMacArm64Url { get; set; }
+        public string VsCodeMacArm64Name { get; set; }
+        public string VsCodeMacArm64Hash { get; set; }
+        public long VsCodeMacArm64Size { get; set; }
 
 
         public string VsCodeLinuxUrl { get; set; }

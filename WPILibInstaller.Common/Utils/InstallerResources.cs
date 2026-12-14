@@ -165,8 +165,8 @@ public static class InstallerResources
         model.Platforms.Add(Platform.WinArm64, new VsCodeModel.PlatformData(config.VsCodeWindowsArm64Url, config.VsCodeWindowsArm64Name, config.VsCodeWindowsArm64Hash, config.VsCodeWindowsArm64Size));
         model.Platforms.Add(Platform.Linux64, new VsCodeModel.PlatformData(config.VsCodeLinuxUrl, config.VsCodeLinuxName, config.VsCodeLinuxHash, config.VsCodeLinuxSize));
         model.Platforms.Add(Platform.LinuxArm64, new VsCodeModel.PlatformData(config.VsCodeLinuxArm64Url, config.VsCodeLinuxArm64Name, config.VsCodeLinuxArm64Hash, config.VsCodeLinuxArm64Size));
-        model.Platforms.Add(Platform.Mac64, new VsCodeModel.PlatformData(config.VsCodeMacUrl, config.VsCodeMacName, config.VsCodeMacHash, config.VsCodeMacSize));
-        model.Platforms.Add(Platform.MacArm64, new VsCodeModel.PlatformData(config.VsCodeMacUrl, config.VsCodeMacName, config.VsCodeMacHash, config.VsCodeMacSize));
+        model.Platforms.Add(Platform.MacIntel, new VsCodeModel.PlatformData(config.VsCodeMacIntelUrl, config.VsCodeMacIntelName, config.VsCodeMacIntelHash, config.VsCodeMacIntelSize));
+        model.Platforms.Add(Platform.MacArm64, new VsCodeModel.PlatformData(config.VsCodeMacArm64Url, config.VsCodeMacArm64Name, config.VsCodeMacArm64Hash, config.VsCodeMacArm64Size));
         return model;
     }
 

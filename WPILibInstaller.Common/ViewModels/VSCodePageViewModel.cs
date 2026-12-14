@@ -60,6 +60,9 @@ namespace WPILibInstaller.ViewModels
         [ObservableProperty]
         public partial double ProgressBar5 { get; set; }
 
+        [ObservableProperty]
+        public partial double ProgressBar6 { get; set; }
+
         public VsCodeModel Model { get; }
 
         private readonly IProgramWindow programWindow;
@@ -89,11 +92,6 @@ namespace WPILibInstaller.ViewModels
             long allDownloadSize = 0;
             foreach (var platform in Model.Platforms)
             {
-                // Don't include macOS Intel in the total download size since it's the universal file and is the same file as macOS Arm.
-                if (platform.Key == Platform.Mac64)
-                {
-                    continue;
-                }
                 allDownloadSize += platform.Value.Size;
             }
             AllDownloadText += $" (Download Size: {allDownloadSize / 1024 / 1024} MB)";
@@ -210,9 +208,10 @@ namespace WPILibInstaller.ViewModels
             var winarm64 = DownloadToMemoryStream(Platform.WinArm64, Model.Platforms[Platform.WinArm64].DownloadUrl, (d) => ProgressBar2 = d);
             var linux64 = DownloadToMemoryStream(Platform.Linux64, Model.Platforms[Platform.Linux64].DownloadUrl, (d) => ProgressBar3 = d);
             var linuxArm64 = DownloadToMemoryStream(Platform.LinuxArm64, Model.Platforms[Platform.LinuxArm64].DownloadUrl, (d) => ProgressBar4 = d);
-            var mac64 = DownloadToMemoryStream(Platform.Mac64, Model.Platforms[Platform.Mac64].DownloadUrl, (d) => ProgressBar5 = d);
+            var macIntel = DownloadToMemoryStream(Platform.MacIntel, Model.Platforms[Platform.MacIntel].DownloadUrl, (d) => ProgressBar5 = d);
+            var macArm64 = DownloadToMemoryStream(Platform.MacArm64, Model.Platforms[Platform.MacArm64].DownloadUrl, (d) => ProgressBar6 = d);
 
-            var results = await Task.WhenAll(win64, winarm64, linux64, linuxArm64, mac64);
+            var results = await Task.WhenAll(win64, winarm64, linux64, linuxArm64, macIntel, macArm64);
 
             try
             {
@@ -220,7 +219,8 @@ namespace WPILibInstaller.ViewModels
                 File.Delete(Path.Join(file, Model.Platforms[Platform.WinArm64].NameInZip));
                 File.Delete(Path.Join(file, Model.Platforms[Platform.Linux64].NameInZip));
                 File.Delete(Path.Join(file, Model.Platforms[Platform.LinuxArm64].NameInZip));
-                File.Delete(Path.Join(file, Model.Platforms[Platform.Mac64].NameInZip));
+                File.Delete(Path.Join(file, Model.Platforms[Platform.MacIntel].NameInZip));
+                File.Delete(Path.Join(file, Model.Platforms[Platform.MacArm64].NameInZip));
             }
             catch
             {
@@ -244,7 +244,7 @@ namespace WPILibInstaller.ViewModels
                 using var toWriteStream = new FileStream(Path.Join(file, Model.Platforms[platform].NameInZip), FileMode.OpenOrCreate);
                 stream.Seek(0, SeekOrigin.Begin);
                 await stream.CopyToAsync(toWriteStream);
-                if (platform == currentPlatform || (currentPlatform == Platform.MacArm64 && platform == Platform.Mac64))
+                if (platform == currentPlatform)
                 {
                     ms = stream;
                 }
