@@ -1,7 +1,8 @@
 ext.vsCodeVersion = '1.150.0'
 
 ext.vscodeLinuxHash = 'eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105'
-ext.vscodeMacHash = 'cce9f841141c6870cd4056dbc815efcbae706e0dde2c5ec799e369194f43a834'
+ext.vscodeMacIntelHash = 'ab9e4fff1b9c211697b417c034197f929c1ea05395919dbf06e76b9730a20669'
+ext.vscodeMacArm64Hash = '31a90ddefe68a95eb6164aa6e34e9fcbf565ca0fd500f9135fc85629ff1a8a33'
 ext.vscodeWindowsHash = '8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01'
 ext.vscodeWindowsArm64Hash = 'd11de31a9b64ccad4461fc8cd5bc5dc8e974c9e28351e7ab626a357d7faebabb'
 ext.vscodeLinuxArm64Hash = '5aba3c2d13be3700f0b69e33468d63b9be8eccd1e23b5b7d4dcb3162389b1858'

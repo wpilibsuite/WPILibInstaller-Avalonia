@@ -7,7 +7,7 @@ namespace WPILibInstaller.Utils
         Win64,
         Linux64,
         LinuxArm64,
-        Mac64,
+        MacIntel,
         MacArm64,
         WinArm64,
         Invalid
@@ -74,7 +74,7 @@ namespace WPILibInstaller.Utils
             {
                 if (currentArch == Architecture.X64)
                 {
-                    CurrentPlatform = Platform.Mac64;
+                    CurrentPlatform = Platform.MacIntel;
                 }
                 else
                 {

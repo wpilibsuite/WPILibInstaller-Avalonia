@@ -5,7 +5,8 @@ def vscodeFile = file("$buildDir/vscodeConfig.json")
 def vscodeWindowsZipName = "VSCode-${vsCodeVersion}-Windows.zip".toString()
 def vscodeLinuxZipName = "VSCode-${vsCodeVersion}-Linux.tar.gz".toString()
 def vscodeLinuxArm64ZipName = "VSCode-${vsCodeVersion}-LinuxArm64.tar.gz".toString()
-def vscodeMacZipName = "VSCode-${vsCodeVersion}-Mac.zip".toString()
+def vscodeMacIntelZipName = "VSCode-${vsCodeVersion}-MacIntel.zip".toString()
+def vscodeMacArm64ZipName = "VSCode-${vsCodeVersion}-MacArm64.zip".toString()
 def vscodeWindowsArm64ZipName = "VSCode-${vsCodeVersion}-WindowsArm64.zip".toString()
 
 def vscodeWindowsUrl = "https://update.code.visualstudio.com/${vsCodeVersion}/win32-x64-archive/stable".toString()
@@ -15,7 +16,9 @@ def vscodeLinuxUrl = "https://update.code.visualstudio.com/${vsCodeVersion}/linu
 
 def vscodeLinuxArm64Url = "https://update.code.visualstudio.com/${vsCodeVersion}/linux-arm64/stable".toString()
 
-def vscodeMacUrl = "https://update.code.visualstudio.com/${vsCodeVersion}/darwin-universal/stable".toString()
+def vscodeMacIntelUrl = "https://update.code.visualstudio.com/${vsCodeVersion}/darwin/stable".toString()
+
+def vscodeMacArm64Url = "https://update.code.visualstudio.com/${vsCodeVersion}/darwin-arm64/stable".toString()
 
 def cppWindowsUrl = "https://github.com/microsoft/vscode-cpptools/releases/download/v${cppToolsVersion}/cpptools-windows-x64.vsix"
 def cppWindowsArm64Url = "https://github.com/microsoft/vscode-cpptools/releases/download/v${cppToolsVersion}/cpptools-windows-arm64.vsix"
@@ -66,19 +69,34 @@ def verifyWindowsArm64 = tasks.register("verifyVscodeWindowsArm64Download", Veri
   checksum vscodeWindowsArm64Hash
 }
 
-def vscodeMacDownload = tasks.register("vscodeMacDownload", Download) {
-  src vscodeMacUrl
-  dest "$buildDir/downloads/$vscodeMacZipName"
+def vscodeMacIntelDownload = tasks.register("vscodeMacIntelDownload", Download) {
+  src vscodeMacIntelUrl
+  dest "$buildDir/downloads/$vscodeMacIntelZipName"
   overwrite false
 }
 
-def verifyMac = tasks.register("verifyVscodeMacDownload", Verify) {
-  dependsOn vscodeMacDownload
-  inputs.files vscodeMacDownload.get().outputFiles.first()
-  inputs.property 'hash', vscodeMacHash
-  src vscodeMacDownload.get().outputFiles.first()
+def verifyMacIntel = tasks.register("verifyVscodeMacIntelDownload", Verify) {
+  dependsOn vscodeMacIntelDownload
+  inputs.files vscodeMacIntelDownload.get().outputFiles.first()
+  inputs.property 'hash', vscodeMacIntelHash
+  src vscodeMacIntelDownload.get().outputFiles.first()
   algorithm 'SHA-256'
-  checksum vscodeMacHash
+  checksum vscodeMacIntelHash
+}
+
+def vscodeMacArm64Download = tasks.register("vscodeMacArm64Download", Download) {
+  src vscodeMacArm64Url
+  dest "$buildDir/downloads/$vscodeMacArm64ZipName"
+  overwrite false
+}
+
+def verifyMacArm64 = tasks.register("verifyVscodeMacArm64Download", Verify) {
+  dependsOn vscodeMacArm64Download
+  inputs.files vscodeMacArm64Download.get().outputFiles.first()
+  inputs.property 'hash', vscodeMacArm64Hash
+  src vscodeMacArm64Download.get().outputFiles.first()
+  algorithm 'SHA-256'
+  checksum vscodeMacArm64Hash
 }
 
 def vscodeLinuxDownload = tasks.register("vscodeLinuxDownload", Download) {
@@ -212,7 +230,8 @@ def vscodeTask = tasks.register('vscodeConfig', Task) {
   dependsOn verifyVscodeLinuxDownload
   dependsOn verifyVscodeLinuxArm64Download
   dependsOn verifyVscodeWindowsDownload
-  dependsOn verifyVscodeMacDownload
+  dependsOn verifyVscodeMacIntelDownload
+  dependsOn verifyVscodeMacArm64Download
   dependsOn verifyVscodeWindowsArm64Download
 
   inputs.files wpilibExtensionDownload.get().outputFiles
@@ -223,7 +242,8 @@ def vscodeTask = tasks.register('vscodeConfig', Task) {
 
   inputs.property 'linuxhash', vscodeLinuxHash
   inputs.property 'linuxarm64hash', vscodeLinuxArm64Hash
-  inputs.property 'machash', vscodeMacHash
+  inputs.property 'macintelhash', vscodeMacIntelHash
+  inputs.property 'macarm64hash', vscodeMacArm64Hash
   inputs.property 'winarmhash', vscodeWindowsArm64Hash
   inputs.property 'winhash', vscodeWindowsHash
 
@@ -254,10 +274,14 @@ def vscodeTask = tasks.register('vscodeConfig', Task) {
     config['VsCodeWindowsArm64Name'] = vscodeWindowsArm64ZipName
     config['VsCodeWindowsArm64Hash'] = vscodeWindowsArm64Hash
     config['VsCodeWindowsArm64Size'] = vscodeWindowsArm64Download.get().outputFiles.first().length()
-    config['VsCodeMacUrl'] = vscodeMacUrl
-    config['VsCodeMacName'] = vscodeMacZipName
-    config['VsCodeMacHash'] = vscodeMacHash
-    config['VsCodeMacSize'] = vscodeMacDownload.get().outputFiles.first().length()
+    config['VsCodeMacIntelUrl'] = vscodeMacIntelUrl
+    config['VsCodeMacIntelName'] = vscodeMacIntelZipName
+    config['VsCodeMacIntelHash'] = vscodeMacIntelHash
+    config['VsCodeMacIntelSize'] = vscodeMacIntelDownload.get().outputFiles.first().length()
+    config['VsCodeMacArm64Url'] = vscodeMacArm64Url
+    config['VsCodeMacArm64Name'] = vscodeMacArm64ZipName
+    config['VsCodeMacArm64Hash'] = vscodeMacArm64Hash
+    config['VsCodeMacArm64Size'] = vscodeMacArm64Download.get().outputFiles.first().length()
     config['VsCodeLinuxUrl'] = vscodeLinuxUrl
     config['VsCodeLinuxName'] = vscodeLinuxZipName
     config['VsCodeLinuxHash'] = vscodeLinuxHash

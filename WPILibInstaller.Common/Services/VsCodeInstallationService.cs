@@ -335,7 +335,7 @@ namespace WPILibInstaller.Services
                     portableFolder = Path.Combine(portableFolder, "data");
                     break;
                 case Platform.MacArm64:
-                case Platform.Mac64:
+                case Platform.MacIntel:
                     portableFolder = Path.Combine(portableFolder, "code-portable-data");
                     break;
                 case Platform.Linux64:
@@ -368,7 +368,7 @@ namespace WPILibInstaller.Services
                 case Platform.WinArm64:
                     return Path.Combine(configurationProvider.InstallDirectory, "vscode", "bin", "code.cmd");
                 case Platform.MacArm64:
-                case Platform.Mac64:
+                case Platform.MacIntel:
                     var appDirectories = Directory.GetDirectories(Path.Combine(configurationProvider.InstallDirectory, "vscode"), "*.app");
                     if (appDirectories.Length != 1)
                     {
