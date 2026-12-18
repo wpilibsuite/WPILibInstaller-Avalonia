@@ -13,6 +13,7 @@ ext.javaDebugVersion = '0.60.0'
 ext.javaDependencyVersion = '0.27.7'
 
 ext.wpilibVersion = gradleRioVersion
+ext.opencvVersion = '2027-4.13.0-4'
 ext.vscodeExtensionVersion = '2027.1.1-beta-1'
 
 ext.gccVersion = '14.3.0'
