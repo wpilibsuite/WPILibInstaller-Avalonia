@@ -28,7 +28,7 @@ def cppLinuxUrl = "https://github.com/microsoft/vscode-cpptools/releases/downloa
 
 def cppLinuxArm64Url = "https://github.com/microsoft/vscode-cpptools/releases/download/v${cppToolsVersion}/cpptools-linux-arm64.vsix"
 
-def wpilibExtensionUrl = "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${wpilibVersion}/vscode-wpilib-${wpilibVersion}.vsix"
+def wpilibExtensionUrl = "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v${vscodeExtensionVersion}/vscode-wpilib-${vscodeExtensionVersion}.vsix"
 
 def javaDebugUrl = "https://open-vsx.org/api/vscjava/vscode-java-debug/${javaDebugVersion}/file/vscjava.vscode-java-debug-${javaDebugVersion}.vsix"
 
