@@ -226,7 +226,6 @@ namespace WPILibInstaller.Services
             SetIfNotSetIgnoreSync("workbench.welcomePage.experimentalOnboarding", false, settingsJson);
             SetIfNotSetIgnoreSync("workbench.enableExperiments", false, settingsJson);
             SetIfNotSetIgnoreSync("workbench.tips.enabled", false, settingsJson);
-            SetIfNotSetIgnoreSync("workbench.startupEditor", "none", settingsJson);
 
             var serialized = settingsJson.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
             await File.WriteAllTextAsync(settingsFile, serialized);
