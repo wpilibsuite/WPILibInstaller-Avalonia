@@ -1,10 +1,10 @@
-ext.vsCodeVersion = '1.150.0'
+ext.vsCodeVersion = '1.151.1'
 
-ext.vscodeLinuxHash = 'eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105'
-ext.vscodeMacHash = 'cce9f841141c6870cd4056dbc815efcbae706e0dde2c5ec799e369194f43a834'
-ext.vscodeWindowsHash = '8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01'
-ext.vscodeWindowsArm64Hash = 'd11de31a9b64ccad4461fc8cd5bc5dc8e974c9e28351e7ab626a357d7faebabb'
-ext.vscodeLinuxArm64Hash = '5aba3c2d13be3700f0b69e33468d63b9be8eccd1e23b5b7d4dcb3162389b1858'
+ext.vscodeLinuxHash = 'c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255'
+ext.vscodeMacHash = 'c8e6fdcaa93db25b2259119b5ef99729a701285671d6b848c7ab34745aa21bf1'
+ext.vscodeWindowsHash = '4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a'
+ext.vscodeWindowsArm64Hash = '3d0c9c0e7bb9237b3191549409fc3067889ecebc2ba0edea560c4d85265b9147'
+ext.vscodeLinuxArm64Hash = '29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404'
 
 ext.cppToolsVersion = '1.35.6'
 ext.javaExtVersion = '1.57.0'
