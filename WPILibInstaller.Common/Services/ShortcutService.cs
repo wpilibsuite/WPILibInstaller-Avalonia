@@ -69,8 +69,8 @@ namespace WPILibInstaller.Services
 
             if (toInstallProvider.Model.InstallEverything)
             {
-                shortcutData.DesktopShortcuts.Add(new ShortcutInfo(Path.Join(wpilibHomePath, "documentation", "frc-docs", "index.html"), $"{wpilibYear} WPILib Documentation", $"{wpilibYear} WPILib Documentation", wpilibIconLocation));
-                shortcutData.StartMenuShortcuts.Add(new ShortcutInfo(Path.Join(wpilibHomePath, "documentation", "frc-docs", "index.html"), $"Programs/{wpilibYear} WPILib Documentation", $"{wpilibYear} WPILib Documentation", wpilibIconLocation));
+                shortcutData.DesktopShortcuts.Add(new ShortcutInfo(Path.Join(wpilibHomePath, "documentation", "wpilib-docs", "index.html"), $"{wpilibYear} WPILib Documentation", $"{wpilibYear} WPILib Documentation", wpilibIconLocation));
+                shortcutData.StartMenuShortcuts.Add(new ShortcutInfo(Path.Join(wpilibHomePath, "documentation", "wpilib-docs", "index.html"), $"Programs/{wpilibYear} WPILib Documentation", $"{wpilibYear} WPILib Documentation", wpilibIconLocation));
             }
 
             var serializedData = JsonSerializer.Serialize(shortcutData, SourceGenerationContext.Default.ShortcutData);
@@ -174,7 +174,7 @@ Version=1.0
 Type=Application
 Categories=Development
 Name=WPILib VS Code {wpilibYear}
-Comment=Official C++/Java IDE for WPILib for FRC & FTC
+Comment=Official C++/Java IDE for WPILib for FIRST Robots
 Exec={configurationProvider.InstallDirectory}/wpilibcode/wpilibcode{wpilibYear}
 Icon={configurationProvider.InstallDirectory}/icons/wpilib-icon-256.png
 Terminal=false
@@ -220,7 +220,7 @@ StartupWMClass={desktopName}
 
             if (toInstallProvider.Model.InstallEverything)
             {
-                var docsPath = Path.Combine(installDir, "documentation", "frc-docs", "index.html");
+                var docsPath = Path.Combine(installDir, "documentation", "wpilib-docs", "index.html");
                 await CreateLinuxShortcut("WPILib Documentation", $"xdg-open \"{docsPath}\"", wpilibYear, "WPILib Documentation", "wpilib-icon-256.png", token);
             }
         }
@@ -245,7 +245,7 @@ Version=1.0
 Type=Application
 Categories=Robotics;Science
 Name={name} {wpilibYear}
-Comment={name} tool for the {wpilibYear} FIRST Robotics Competition season
+Comment={name} tool for the {wpilibYear} FIRST season
 Exec={(Path.IsPathRooted(executableName) || executableName.Contains('/') ? executableName : $"{configurationProvider.InstallDirectory}/tools/{executableName}")}
 Icon={configurationProvider.InstallDirectory}/icons/{iconName}
 Terminal=false

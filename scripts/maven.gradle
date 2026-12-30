@@ -290,6 +290,15 @@ ext.mavenZipSetup = { AbstractArchiveTask zip->
 
   zip.from(project.zipTree(downloadReadTheDocs.get().outputFiles.first())) {
     into '/documentation'
+    // The downloaded zip has a top-level frc-docs folder; rename it to wpilib-docs.
+    exclude { details ->
+      details.file.isDirectory() && (details.path == 'frc-docs' || details.path.startsWith('frc-docs/'))
+    }
+    eachFile { details ->
+      if (details.path.startsWith('documentation/frc-docs/')) {
+        details.path = 'documentation/wpilib-docs/' + details.path.substring('documentation/frc-docs/'.length())
+      }
+    }
   }
 
   zip.from(project.zipTree(downloadPythonAPI.get().outputFiles.first())) {
