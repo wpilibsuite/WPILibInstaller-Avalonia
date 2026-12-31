@@ -225,7 +225,7 @@ public static class InstallerResources
         {
             installRoot = Path.Combine(userFolder, ".local", "share", "wpilib");
             var xdgDataHome = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
-            if (!string.IsNullOrWhiteSpace(xdgDataHome))
+            if (!string.IsNullOrWhiteSpace(xdgDataHome) && Path.IsPathFullyQualified(xdgDataHome))
             {
                 installRoot = Path.Combine(xdgDataHome, "wpilib");
             }
